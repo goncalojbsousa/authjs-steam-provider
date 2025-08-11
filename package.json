@@ -1,13 +1,26 @@
 {
   "name": "authjs-steam-provider",
   "version": "1.0.0",
-  "description": "AuthJS V5 Steam Provider",
+  "description": "Steam OpenID provider for Auth.js v5 (NextAuth), edge-ready and typed.",
   "main": "./dist/index.js",
   "module": "./dist/index.mjs",
   "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.mjs",
+      "require": "./dist/index.js"
+    }
+  },
   "files": [
-    "dist"
+    "dist",
+    "README.md",
+    "LICENSE"
   ],
+  "sideEffects": false,
+  "publishConfig": {
+    "access": "public"
+  },
   "scripts": {
     "build": "tsup",
     "test": "echo \"Error: no test specified\" && exit 1"
@@ -22,16 +35,29 @@
     "provider",
     "authentication"
   ],
-  "author": "Nik Novak",
+  "author": {
+    "name": "Goncalo Sousa"
+  },
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/goncalojbsousa/authjs-steam-provider.git"
+  },
+  "bugs": {
+    "url": "https://github.com/goncalojbsousa/authjs-steam-provider/issues"
+  },
+  "homepage": "https://github.com/goncalojbsousa/authjs-steam-provider#readme",
+  "peerDependencies": {
+    "next": ">=13 <16",
+    "next-auth": ">=5.0.0-beta.18 <6"
+  },
   "devDependencies": {
     "@types/node": "^20.12.12",
     "ts-node": "^10.9.2",
     "tsup": "^8.5.0",
     "typescript": "^5.4.5"
   },
-  "peerDependencies": {
-    "next": ">=13 <16",
-    "next-auth": ">=5.0.0-beta.18 <6"
+  "engines": {
+    "node": ">=18"
   }
 }
